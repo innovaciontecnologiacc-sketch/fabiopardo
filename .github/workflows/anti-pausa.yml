@@ -1,0 +1,22 @@
+# Evita que el proyecto gratuito de Supabase se pause por inactividad (se pausa tras 7 días sin uso).
+# Llama a la función public.ping() cada 3 días con la clave publicable (no lee ni cambia datos).
+name: Anti-pausa Supabase
+
+on:
+  schedule:
+    - cron: '17 13 */3 * *'   # cada 3 días, 8:17 a. m. de Bogotá
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar a ping()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          estado=$(curl -s -o respuesta.txt -w '%{http_code}' -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d '{}')
+          echo "Respuesta ($estado): $(cat respuesta.txt)"
+          test "$estado" = "200"
