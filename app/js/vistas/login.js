@@ -5,7 +5,8 @@ import { ingresarConCorreo, ingresarConCodigo, recuperarClave } from '../auth.js
 export function pantallaIngreso(raiz, alIngresar) {
   const qs = new URLSearchParams(location.search);
   let pestana = qs.get('codigo') || qs.get('ingreso') === 'estudiante' ? 'estudiante' : 'ingreso';
-  const error = h('div', { clase: 'error', role: 'alert' });
+  const error = h('div', { clase: 'error', role: 'alert' }, sessionStorage.getItem('fp_aviso_ingreso') || '');
+  sessionStorage.removeItem('fp_aviso_ingreso');
   const cuerpo = h('div');
 
   function formCorreo() {
