@@ -69,6 +69,13 @@ export async function cargarSesion() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return null;
   const { data, error } = await sb.from('mi_sesion').select('*').maybeSingle();
-  if (error || !data) return null;
+  if (error || !data) {
+    // La contraseña fue correcta, pero la cuenta no tiene perfil en la plataforma (o falta ejecutar un SQL)
+    sessionStorage.setItem('fp_aviso_ingreso', error
+      ? 'Ingresó, pero la base de datos respondió con un error: ' + error.message
+      : 'Su correo y contraseña son correctos, pero la cuenta no tiene un perfil activo en la plataforma. Comuníquese con el administrador.');
+    if (!esVerComo) await sb.auth.signOut({ scope: 'local' });
+    return null;
+  }
   return data;
 }
