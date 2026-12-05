@@ -1,0 +1,17 @@
+{
+  "name": "Plataforma Saber · Fabio Pardo",
+  "short_name": "Saber FP",
+  "description": "Simulacros, resultados y gamificación de Fabio Pardo Centro Educativo.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3C1675",
+  "theme_color": "#3C1675",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
