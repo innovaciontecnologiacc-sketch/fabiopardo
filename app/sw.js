@@ -1,5 +1,5 @@
 // Service worker de la app. IMPORTANTE: subir VERSION en cada despliegue.
-const VERSION = 'fp-app-v7';
+const VERSION = 'fp-app-v8';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/config.js', './js/supa.js', './js/ui.js', './js/auth.js', './js/menus.js',
